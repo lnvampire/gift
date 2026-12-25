@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#06080d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Happy New Year 2027 ★ For You" />
+  <meta property="og:description" content="A glowing 3D New Year gift from China to Turkmenistan. Tap to open ♥" />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.88em' font-size='85' fill='%23ff6fa5'>♥</text></svg>"
+  />
+  <title>Happy New Year 2027 — For You ♥</title>
+  <style>
+    /* =====================================================================
+       MOBILE-FIRST STABILIZATION & DYNAMIC MIDNIGHT THEME
+       Zero external libraries, 100% offline-ready, locked 100dvh viewport.
+       ===================================================================== */
+    :root {
+      --bg-obsidian: #06080d;
+      --panel-bg: rgba(10, 14, 22, 0.72);
+      --panel-border: rgba(110, 140, 170, 0.24);
+      --accent-primary: #34e89e;
+      --accent-gold: #ffda66;
+      --accent-rose: #ff6fa5;
+      --accent-cyan: #6befff;
+      --text-main: #edf3fb;
+      --text-muted: #93a7be;
+      --font-mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Consolas', 'Menlo', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Full-bleed interactive 3D canvas */
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* =====================================================================
+       TAP-TO-OPEN CINEMATIC INTRO OVERLAY
+       ===================================================================== */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 45%, rgba(12, 20, 34, 0.58) 0%, rgba(5, 7, 12, 0.88) 72%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    .intro-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 28px 22px 24px;
+      border-radius: 24px;
+      background: rgba(11, 16, 26, 0.72);
+      border: 1px solid rgba(255, 218, 102, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 111, 165, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .intro-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(255, 111, 165, 0.25), rgba(255, 218, 102, 0.08));
+      border: 1px solid rgba(255, 155, 195, 0.45);
+      color: var(--accent-rose);
+      box-shadow: 0 0 26px rgba(255, 111, 165, 0.35);
+      animation: emblemBeat 2.2s infinite ease-in-out;
+    }
+
+    @keyframes emblemBeat {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 22px rgba(255, 111, 165, 0.3); }
+      45% { transform: scale(1.09); box-shadow: 0 0 34px rgba(255, 218, 102, 0.45); }
+    }
+
+    .intro-route {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      opacity: 0.9;
+    }
+
+    .intro-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .intro-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .open-gift-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 218, 102, 0.52);
+      background: linear-gradient(135deg, rgba(255, 111, 165, 0.34), rgba(255, 218, 102, 0.24));
+      color: #fff6e9;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(255, 111, 165, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .open-gift-btn:active {
+      transform: scale(0.96);
+    }
+
+    .open-gift-btn.locked {
+      border-color: rgba(140, 175, 210, 0.28);
+      background: rgba(20, 28, 42, 0.78);
+      color: var(--text-muted);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .lock-box {
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: rgba(6, 10, 18, 0.65);
+      border: 1px solid rgba(255, 218, 102, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lock-label {
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      opacity: 0.85;
+    }
+
+    .lock-timer {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff6e9;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 14px rgba(255, 218, 102, 0.35);
+    }
+
+    .intro-card.shake {
+      animation: gentleShake 0.38s ease;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .intro-audio-hint {
+      font-size: 10px;
+      color: rgba(160, 180, 205, 0.72);
+      min-height: 14px;
+    }
+
+    /* =====================================================================
+       HUD VISIBILITY TRANSITION AFTER OPENING
+       ===================================================================== */
+    .hud-layer {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease 0.35s;
+    }
+
+    body.gift-opened .hud-layer {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* =====================================================================
+       TOP TERMINAL BAR (DUAL CLOCKS + CLEAN ICON CONTROLS)
+       ===================================================================== */
+    .top-bar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      right: 10px;
+      max-width: 580px;
+      margin: 0 auto;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 15px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 3px;
+    }
+
+    .countdown-badge {
+      font-size: clamp(10px, 2.7vw, 11.5px);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      box-shadow: 0 0 8px var(--accent-primary);
+      animation: pulse 1.8s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .dual-clock-line {
+      font-size: clamp(9.5px, 2.5vw, 11px);
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dual-clock-line .clock-heart {
+      color: var(--accent-rose);
+    }
+
+    .dual-clock-line .clock-val {
+      color: var(--text-main);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(140, 175, 210, 0.22);
+      background: rgba(16, 23, 35, 0.85);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      padding: 0;
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .icon-btn.active {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: rgba(255, 218, 102, 0.13);
+    }
+
+    .icon-btn.heart-active {
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+      background: rgba(255, 111, 165, 0.16);
+    }
+
+    /* Color swatch dot inside palette switcher button */
+    .theme-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
+      box-shadow: 0 0 8px var(--accent-primary);
+    }
+
+    /* Subtle gesture hint pill */
+    .hint-pill {
+      position: fixed;
+      top: calc(max(10px, env(safe-area-inset-top)) + 64px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(10, 14, 22, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-muted);
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.65s ease;
+    }
+
+    .hint-pill.hidden {
+      opacity: 0;
+    }
+
+    /* =====================================================================
+       BOTTOM FROSTED-GLASS TERMINAL FOOTER CARD
+       ===================================================================== */
+    .footer-card {
+      position: fixed;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      left: 10px;
+      right: 10px;
+      max-width: 580px;
+      margin: 0 auto;
+      z-index: 10;
+      padding: 10px 13px;
+      border-radius: 16px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .term-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: clamp(10px, 2.6vw, 11.5px);
+      line-height: 1.38;
+    }
+
+    .line-cyan {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .line-rose {
+      color: var(--accent-rose);
+    }
+
+    .line-quote {
+      color: var(--text-main);
+      opacity: 0.92;
+    }
+
+    .footer-bottom {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-readout {
+      font-size: 10px;
+      color: var(--accent-gold);
+      opacity: 0.88;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .note-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 111, 165, 0.45);
+      background: linear-gradient(135deg, rgba(255, 111, 165, 0.24), rgba(255, 218, 102, 0.14));
+      color: #ffdbe9;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 14px rgba(255, 111, 165, 0.18);
+    }
+
+    .note-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* =====================================================================
+       MIDNIGHT LETTER MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 6, 10, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 80dvh;
+      overflow-y: auto;
+      border-radius: 18px;
+      background: #0c111b;
+      border: 1px solid rgba(255, 218, 102, 0.32);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), 0 0 32px rgba(255, 111, 165, 0.14);
+      padding: 18px 18px 16px;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.25s ease;
+      touch-action: pan-y;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.02em;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      font-size: 12.5px;
+      line-height: 1.68;
+      color: #dbe6f5;
+      white-space: pre-line;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .modal-sign {
+      margin-top: 14px;
+      color: var(--accent-rose);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    @media (max-height: 640px) {
+      .footer-card {
+        padding: 8px 11px;
+      }
+      .term-lines {
+        gap: 2px;
+        font-size: 10px;
+      }
+      .footer-bottom {
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-bleed 3D ASCII + Aurora Canvas -->
+  <canvas id="scene"></canvas>
+
+  <!-- Tap-to-Open Cinematic Intro Overlay -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div id="intro-card" class="intro-card">
+      <div class="intro-emblem" aria-hidden="true">
+        <svg id="intro-emblem-svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div id="intro-route" class="intro-route">China ↔ Turkmenistan</div>
+      <h1 class="intro-title" id="intro-title">For You — 2027</h1>
+      <p class="intro-sub" id="intro-sub">
+        Three hours apart on the clock,<br />zero miles apart in my heart.
+      </p>
+      <div id="lock-box" class="lock-box" style="display: none;">
+        <div class="lock-label">Opens on December 31st ♥</div>
+        <div id="lock-timer" class="lock-timer">--d : --h : --m : --s</div>
+      </div>
+      <button id="btn-open-gift" class="open-gift-btn">Tap to open your gift ♥</button>
+      <div id="intro-audio-hint" class="intro-audio-hint">Sound on recommended • Music box included</div>
+    </div>
+  </div>
+
+  <!-- Compact Top Terminal Bar -->
+  <header class="top-bar hud-layer">
+    <div class="top-left">
+      <div class="countdown-badge">
+        <span class="pulse-dot"></span>
+        <span id="countdown-text">Loading 2027...</span>
+      </div>
+      <div class="dual-clock-line">
+        <span>CN <span id="clock-cn" class="clock-val">--:--</span></span>
+        <span class="clock-heart">♥</span>
+        <span>TM <span id="clock-tm" class="clock-val">--:--</span></span>
+      </div>
+    </div>
+
+    <!-- Clean Custom SVG Controls (Morph, Palette, Music Box, Reset) -->
+    <div class="top-actions">
+      <button id="btn-morph" class="icon-btn" title="Morph Tree / Heart" aria-label="Morph Tree or Heart">
+        <svg id="morph-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+
+      <button id="btn-theme" class="icon-btn" title="Switch Color Vibe" aria-label="Switch Color Vibe">
+        <span class="theme-swatch"></span>
+      </button>
+
+      <button id="btn-sound" class="icon-btn" title="Toggle Music Box" aria-label="Toggle Music Box">
+        <svg id="sound-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </button>
+
+      <button id="btn-reset" class="icon-btn" title="Reset View" aria-label="Reset View">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Subtle Gesture Hint -->
+  <div id="hint-pill" class="hint-pill hud-layer">Drag to spin • Tap sky for fireworks • Double-tap to morph ♥</div>
+
+  <!-- Frosted-Glass Terminal Footer Card -->
+  <footer class="footer-card hud-layer">
+    <div class="term-lines">
+      <div class="line-cyan" id="footer-line-1"></div>
+      <div class="line-rose" id="footer-line-2"></div>
+      <div class="line-quote" id="footer-line-3"></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="status-readout" id="status-readout">[3D Tree • Emerald | Yaw: 0.0°]</div>
+      <button id="btn-note" class="note-btn">Read Note ♥</button>
+    </div>
+  </footer>
+
+  <!-- Dismissible Midnight Letter Modal -->
+  <div id="note-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">★ Midnight Note — 2027 ★</div>
+        <button id="btn-close-modal" class="close-btn" aria-label="Close Note">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-sign" id="modal-sign"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =====================================================================
+      // EASY USER CUSTOMIZATION — EDIT HER NAME, PHRASES & NOTE HERE
+      // =====================================================================
+      const CONFIG = {
+        recipientName: 'My Love', // Change to her actual name!
+        introTitle: 'For You — 2027',
+        introSubtitle: 'Three hours apart on the clock,\nzero miles apart in my heart.',
+
+        // Time-lock settings: silently unlocks Dec 30, 2026 23:00 Turkmenistan Time (UTC+5)
+        enableTimeLock: true,
+        unlockTimeISO: '2026-12-30T23:00:00+05:00',
+        lockedSubtitle: 'No peeking early ♥\nCome back on December 31st to open your gift.',
+
+        footerLine1: '>>> print("HAPPY NEW YEAR 2027")',
+        footerLine2: '>>> China ↔ Turkmenistan | Distance: 0 miles in my heart ♥',
+        footerLine3: '>>> "No matter the miles between us, you\'re my favorite part of every year."',
+
+        // Dense micro-text phrases woven around the 34 rings of the 3D tree & heart
+        treePhrases: [
+          'HAPPY NEW YEAR 2027',
+          'FOR YOU • DECEMBER 31',
+          'CHINA ♥ TURKMENISTAN',
+          'I LOVE YOU • ALWAYS WITH YOU',
+          'CONNECTED ACROSS MILES ♥ 2027',
+        ],
+
+        // Bright spiral garland ribbon wrapping outside the cone
+        ribbonText: '  ★ 2027 ★ HAPPY NEW YEAR ★ FOR YOU ★ I LOVE YOU ♥  ',
+
+        // Glowing center labels inside fireworks (put her name in here too!)
+        fireworkLabels: ['2027', 'HAPPY NEW YEAR', 'FOR YOU', 'I LOVE YOU ♥'],
+
+        // Midnight Letter Modal content
+        letterTitle: '★ Midnight Note — 2027 ★',
+        letterBody:
+          'Happy New Year 2027!\n\n' +
+          'Even though I am here in China and you are in Turkmenistan right now, every single day of this past year has been brighter because of you. ' +
+          'My midnight comes three hours before yours, so I will be stepping into 2027 early—just to wait for you at your midnight.\n\n' +
+          'Spin the tree, double-tap to turn it into a beating heart, tap the sky for fireworks, and know that no distance will ever change how much you mean to me.',
+        letterSignature: '— Always yours ♥',
+      };
+
+      // =====================================================================
+      // THREE CURATED COLOR PALETTES (SWITCHABLE LIVE)
+      // =====================================================================
+      const THEMES = [
+        {
+          name: 'Emerald',
+          css: {
+            primary: '#34e89e',
+            gold: '#ffda66',
+            rose: '#ff6fa5',
+            cyan: '#6befff',
+          },
+          aurora: [
+            [28, 220, 155],
+            [62, 165, 255],
+            [255, 105, 175],
+          ],
+          foliageA: [54, 230, 134],
+          foliageB: [30, 172, 98],
+          foliageAlt: [92, 238, 228],
+          ribbonA: [255, 218, 104],
+          ribbonB: [255, 126, 186],
+          star: [255, 232, 118],
+          trunk: [216, 156, 80],
+          floor: [68, 140, 150],
+          heartCore: [255, 76, 136],
+          heartRim: [255, 216, 136],
+        },
+        {
+          name: 'Rose Quartz',
+          css: {
+            primary: '#ff8ec2',
+            gold: '#ffe19c',
+            rose: '#ff5d9e',
+            cyan: '#ffd4ec',
+          },
+          aurora: [
+            [255, 92, 165],
+            [185, 110, 255],
+            [255, 198, 122],
+          ],
+          foliageA: [255, 136, 192],
+          foliageB: [215, 84, 150],
+          foliageAlt: [255, 214, 168],
+          ribbonA: [255, 232, 158],
+          ribbonB: [255, 182, 218],
+          star: [255, 240, 178],
+          trunk: [195, 132, 148],
+          floor: [175, 105, 145],
+          heartCore: [255, 95, 158],
+          heartRim: [255, 236, 180],
+        },
+        {
+          name: 'Midnight Ice',
+          css: {
+            primary: '#64d8ff',
+            gold: '#e6f4ff',
+            rose: '#c29bff',
+            cyan: '#8ef5ff',
+          },
+          aurora: [
+            [62, 188, 255],
+            [135, 110, 255],
+            [95, 245, 225],
+          ],
+          foliageA: [96, 214, 255],
+          foliageB: [58, 142, 228],
+          foliageAlt: [195, 168, 255],
+          ribbonA: [232, 246, 255],
+          ribbonB: [164, 218, 255],
+          star: [236, 248, 255],
+          trunk: [132, 164, 204],
+          floor: [82, 142, 205],
+          heartCore: [152, 176, 255],
+          heartRim: [226, 246, 255],
+        },
+      ];
+
+      let themeIdx = 0;
+
+      // =====================================================================
+      // DOM REFERENCES & INITIAL POPULATION
+      // =====================================================================
+      const canvas = document.getElementById('scene');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const introOverlay = document.getElementById('intro-overlay');
+      const introCard = document.getElementById('intro-card');
+      const introEmblemSvg = document.getElementById('intro-emblem-svg');
+      const introRouteEl = document.getElementById('intro-route');
+      const introSubEl = document.getElementById('intro-sub');
+      const lockBoxEl = document.getElementById('lock-box');
+      const lockTimerEl = document.getElementById('lock-timer');
+      const introAudioHintEl = document.getElementById('intro-audio-hint');
+      const btnOpenGift = document.getElementById('btn-open-gift');
+
+      const countdownEl = document.getElementById('countdown-text');
+      const clockCnEl = document.getElementById('clock-cn');
+      const clockTmEl = document.getElementById('clock-tm');
+      const statusEl = document.getElementById('status-readout');
+      const hintPill = document.getElementById('hint-pill');
+
+      const btnMorph = document.getElementById('btn-morph');
+      const morphSvg = document.getElementById('morph-svg');
+      const btnTheme = document.getElementById('btn-theme');
+      const btnSound = document.getElementById('btn-sound');
+      const soundSvg = document.getElementById('sound-svg');
+      const btnReset = document.getElementById('btn-reset');
+
+      const btnNote = document.getElementById('btn-note');
+      const noteModal = document.getElementById('note-modal');
+      const btnCloseModal = document.getElementById('btn-close-modal');
+
+      document.getElementById('intro-title').textContent = CONFIG.introTitle;
+      document.getElementById('intro-sub').innerHTML = CONFIG.introSubtitle.replace(/\n/g, '<br />');
+      document.getElementById('footer-line-1').textContent = CONFIG.footerLine1;
+      document.getElementById('footer-line-2').textContent = CONFIG.footerLine2;
+      document.getElementById('footer-line-3').textContent = CONFIG.footerLine3;
+      document.getElementById('modal-title').textContent = CONFIG.letterTitle;
+      document.getElementById('modal-body').textContent = CONFIG.letterBody;
+      document.getElementById('modal-sign').textContent = CONFIG.letterSignature;
+
+      // Offscreen quarter-res canvas for smooth mobile neon bloom
+      const bloomCanvas = document.createElement('canvas');
+      const bloomCtx = bloomCanvas.getContext('2d');
+
+      function applyThemeCSS() {
+        const t = THEMES[themeIdx];
+        const root = document.documentElement.style;
+        root.setProperty('--accent-primary', t.css.primary);
+        root.setProperty('--accent-gold', t.css.gold);
+        root.setProperty('--accent-rose', t.css.rose);
+        root.setProperty('--accent-cyan', t.css.cyan);
+      }
+
+      // =====================================================================
+      // DREAMY WINTER MUSIC-BOX SYNTHESIZER (WEB AUDIO API, ZERO MP3 NEEDED)
+      // =====================================================================
+      let audioCtx = null;
+      let masterGain = null;
+      let soundEnabled = false;
+      let melodyTimer = null;
+      let melodyStep = 0;
+
+      // Gentle 32-step original winter music-box lullaby (C major / A minor)
+      // Frequencies in Hz; 0 = quiet rest
+      const MELODY_NOTES = [
+        523.25, 659.25, 783.99, 987.77, 1046.50, 987.77, 783.99, 659.25,
+        440.00, 523.25, 659.25, 880.00, 783.99, 659.25, 523.25, 0,
+        349.23, 440.00, 523.25, 698.46, 659.25, 523.25, 440.00, 523.25,
+        392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 0,
+      ];
+      const BASS_NOTES = {
+        0: 130.81,  // C3
+        8: 110.00,  // A2
+        16: 87.31,  // F2
+        24: 98.00,  // G2
+      };
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return;
+          audioCtx = new AudioCtor();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.7;
+
+          // Warm lowpass filter keeps phone speakers silky and never harsh
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 3400;
+
+          masterGain.connect(filter);
+          filter.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playMusicBoxNote(freq, volume = 0.065, duration = 1.65) {
+        if (!soundEnabled || !audioCtx || !masterGain || freq <= 0) return;
+        try {
+          const now = audioCtx.currentTime;
+
+          // Main crystal tine tone
+          const osc1 = audioCtx.createOscillator();
+          const g1 = audioCtx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+          g1.gain.setValueAtTime(0.0001, now);
+          g1.gain.linearRampToValueAtTime(volume, now + 0.012);
+          g1.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc1.connect(g1);
+          g1.connect(masterGain);
+          osc1.start(now);
+          osc1.stop(now + duration + 0.04);
+
+          // Soft shimmering 2x harmonic bell overtone
+          const osc2 = audioCtx.createOscillator();
+          const g2 = audioCtx.createGain();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 2.0, now);
+          g2.gain.setValueAtTime(0.0001, now);
+          g2.gain.linearRampToValueAtTime(volume * 0.24, now + 0.008);
+          g2.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.52);
+          osc2.connect(g2);
+          g2.connect(masterGain);
+          osc2.start(now);
+          osc2.stop(now + duration * 0.56);
+        } catch (_) {}
+      }
+
+      function playWarmBass(freq) {
+        if (!soundEnabled || !audioCtx || !masterGain) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.032, now + 0.14);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 2.9);
+        } catch (_) {}
+      }
+
+      function playFireworkSparkle(isHeart = false) {
+        if (!soundEnabled || !audioCtx || !masterGain) return;
+        const chord = isHeart ? [783.99, 987.77, 1174.66] : [659.25, 1046.5];
+        chord.forEach((f, idx) => {
+          setTimeout(() => playMusicBoxNote(f, 0.038, 0.75), idx * 55);
+        });
+      }
+
+      function startMelodyLoop() {
+        if (melodyTimer) return;
+        melodyTimer = setInterval(() => {
+          if (!soundEnabled || document.hidden) return;
+          const note = MELODY_NOTES[melodyStep % MELODY_NOTES.length];
+          const bass = BASS_NOTES[melodyStep % MELODY_NOTES.length];
+          if (bass) playWarmBass(bass);
+          if (note) playMusicBoxNote(note, 0.06, 1.55);
+          melodyStep++;
+        }, 460);
+      }
+
+      function stopMelodyLoop() {
+        if (melodyTimer) {
+          clearInterval(melodyTimer);
+          melodyTimer = null;
+        }
+      }
+
+      function updateSoundButtonUI() {
+        if (soundEnabled) {
+          btnSound.classList.add('active');
+          soundSvg.innerHTML =
+            '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>';
+        } else {
+          btnSound.classList.remove('active');
+          soundSvg.innerHTML =
+            '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="2" y1="2" x2="22" y2="22"/>';
+        }
+      }
+
+      // Pause audio gracefully if she switches apps
+      document.addEventListener('visibilitychange', () => {
+        if (!audioCtx) return;
+        if (document.hidden && audioCtx.state === 'running') {
+          audioCtx.suspend().catch(() => {});
+        } else if (!document.hidden && soundEnabled && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      });
+
+      // =====================================================================
+      // 3D GEOMETRY: UNIFIED TREE + 3D HEART + GALAXY ASSEMBLY NODES
+      // =====================================================================
+      const nodes = [];
+      const floorNodes = [];
+      const snowNodes = [];
+      const bgStars = [];
+      const bokehOrbs = [];
+      const shootingStars = [];
+      const fireworks = [];
+
+      function buildAllGeometry() {
+        nodes.length = 0;
+
+        // Helper to generate paired 3D Tree + 3D Heart + Scattered Galaxy coords
+        const addNode = (tx, ty, tz, ch, role, variant = 0) => {
+          if (!ch || ch === ' ') return;
+
+          // Scattered galaxy starting position for opening assembly
+          const gAng = Math.random() * Math.PI * 6;
+          const gRad = 3.2 + Math.random() * 5.2;
+          const sx = gRad * Math.cos(gAng);
+          const sy = (Math.random() - 0.5) * 7.8;
+          const sz = gRad * Math.sin(gAng);
+
+          // Random swirl arc vector used during assembly & Tree<->Heart morph
+          const swirlX = (Math.random() - 0.5) * 2.4;
+          const swirlY = (Math.random() - 0.5) * 1.8;
+          const swirlZ = (Math.random() - 0.5) * 2.4;
+
+          nodes.push({
+            tx, ty, tz,
+            hx: 0, hy: 0, hz: 0,
+            isHeartRim: false,
+            sx, sy, sz,
+            swirlX, swirlY, swirlZ,
+            ch,
+            role,
+            variant,
+            phase: Math.random() * Math.PI * 2,
+          });
+        };
+
+        // 1. 3D Star topper (crossed planes)
+        for (let deg = 0; deg < 360; deg += 36) {
+          const rad = (deg * Math.PI) / 180;
+          const radLen = (deg / 36) % 2 === 0 ? 0.36 : 0.15;
+          for (const step of [0.42, 0.72, 1.0]) {
+            const x = radLen * step * Math.cos(rad);
+            const y = 3.04 + radLen * step * Math.sin(rad);
+            addNode(x, y, 0, '*', 'star', 0);
+            addNode(0, y, x, '+', 'star', 1);
+          }
+        }
+
+        // "2027" glowing crown under star
+        const yearStr = '2027';
+        for (let i = 0; i < yearStr.length; i++) {
+          const offset = (i - 1.5) * 0.15;
+          addNode(offset, 2.66, -0.18, yearStr[i], 'star', 0);
+          addNode(-offset, 2.66, 0.18, yearStr[i], 'star', 0);
+        }
+
+        // 2. Dense conical micro-text foliage (34 rings)
+        const nTiers = 34;
+        for (let tier = 0; tier < nTiers; tier++) {
+          const f = tier / (nTiers - 1);
+          const y = 2.40 - f * 4.35;
+          const tierWave = 1.0 + 0.085 * Math.sin(f * 6.0 * Math.PI * 2);
+          const radius = (0.20 + f * 1.92) * tierWave;
+
+          const phrase = CONFIG.treePhrases[tier % CONFIG.treePhrases.length] + ' • ';
+          const circumference = 2 * Math.PI * radius;
+          const nChars = Math.max(10, Math.floor(circumference / 0.152));
+          const phase = tier * 0.55;
+
+          for (let j = 0; j < nChars; j++) {
+            const ch = phrase[j % phrase.length];
+            const ang = (j / nChars) * Math.PI * 2 + phase;
+            const x = radius * Math.cos(ang);
+            const z = radius * Math.sin(ang);
+
+            let role = 'foliage';
+            let variant = j % 2;
+            if (ch === '♥') role = 'heartGlyph';
+            else if (ch === '•' || ch === '*') role = 'ornament';
+            else if (tier % 5 === 0) variant = 2;
+
+            addNode(x, y, z, ch, role, variant);
+          }
+        }
+
+        // 3. Glowing spiral garland ribbon wrapping outside the cone
+        const ribbon = CONFIG.ribbonText || ' ★ 2027 ★ ';
+        const nRibbon = 235;
+        for (let i = 0; i < nRibbon; i++) {
+          const f = i / (nRibbon - 1);
+          const y = 2.32 - f * 4.22;
+          const radius = 0.24 + f * 2.00 + 0.08;
+          const ang = f * 5.2 * Math.PI * 2;
+          const ch = ribbon[i % ribbon.length];
+
+          let role = 'ribbon';
+          let variant = Math.floor(i / 14) % 2;
+          if (ch === '♥') role = 'heartGlyph';
+          else if (ch === '★' || ch === '2' || ch === '0' || ch === '7') variant = 0;
+
+          addNode(radius * Math.cos(ang), y, radius * Math.sin(ang), ch, role, variant);
+        }
+
+        // 4. 3D Cylindrical trunk
+        for (let row = 0; row < 6; row++) {
+          const ty = -2.02 - row * 0.125;
+          for (let k = 0; k < 18; k++) {
+            const ang = (k / 18) * Math.PI * 2;
+            const ch = row === 0 || row === 5 ? '=' : k % 3 === 0 ? '|' : '#';
+            addNode(0.32 * Math.cos(ang), ty, 0.32 * Math.sin(ang), ch, 'trunk', 0);
+          }
+        }
+
+        // Assign plump 3D Heart target coordinates to every single node (shuffled for organic swirl)
+        const indices = nodes.map((_, idx) => idx);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+
+        const total = nodes.length;
+        const rimCount = Math.floor(total * 0.38);
+
+        for (let k = 0; k < total; k++) {
+          const node = nodes[indices[k]];
+          const isRim = k < rimCount;
+          const t = (k / total) * Math.PI * 2 * (isRim ? 1 : 7) + Math.random() * 0.15;
+          const s = isRim
+            ? 0.93 + Math.random() * 0.08
+            : Math.pow(Math.random(), 0.48) * 0.94;
+
+          const x0 = 16 * Math.pow(Math.sin(t), 3);
+          const y0 =
+            13 * Math.cos(t) -
+            5 * Math.cos(2 * t) -
+            2 * Math.cos(3 * t) -
+            Math.cos(4 * t) +
+            1.8;
+
+          const scale = 1 / 7.8;
+          const hx = s * x0 * scale;
+          const hy = s * y0 * scale + 0.15;
+          const sign = k % 2 === 0 ? 1 : -1;
+          const thickness = 0.72 * Math.sqrt(Math.max(0, 1 - s * s)) * (1 - 0.15 * Math.abs(hy) / 2.0);
+          const hz = sign * thickness + (isRim ? (Math.random() - 0.5) * 0.16 : 0);
+
+          node.hx = hx;
+          node.hy = hy;
+          node.hz = hz;
+          node.isHeartRim = isRim;
+        }
+      }
+
+      function buildEnvironment() {
+        // Holographic 3D base rings under the tree
+        floorNodes.length = 0;
+        for (let rStep = 1; rStep <= 4; rStep++) {
+          const rad = 0.75 * rStep;
+          const count = rStep * 14;
+          for (let i = 0; i < count; i++) {
+            const a = (i / count) * Math.PI * 2;
+            floorNodes.push({
+              x: rad * Math.cos(a),
+              y: -2.72,
+              z: rad * Math.sin(a),
+              ch: i % 2 === 0 ? '·' : '.',
+            });
+          }
+        }
+
+        // Ambient 3D falling ASCII snow / stardust
+        snowNodes.length = 0;
+        const snowGlyphs = ['.', '·', '*', '+'];
+        for (let i = 0; i < 65; i++) {
+          snowNodes.push({
+            x: (Math.random() - 0.5) * 7.8,
+            y: (Math.random() - 0.5) * 7.8,
+            z: (Math.random() - 0.5) * 5.0,
+            speed: 0.22 + Math.random() * 0.42,
+            sway: Math.random() * Math.PI * 2,
+            ch: snowGlyphs[i % snowGlyphs.length],
+          });
+        }
+
+        // Distant screen-space twinkling stars
+        bgStars.length = 0;
+        for (let i = 0; i < 60; i++) {
+          bgStars.push({
+            u: Math.random(),
+            v: Math.random() * 0.85,
+            r: 0.6 + Math.random() * 1.25,
+            phase: Math.random() * Math.PI * 2,
+            speed: 1.2 + Math.random() * 2.4,
+          });
+        }
+
+        // Soft floating atmospheric bokeh orbs
+        bokehOrbs.length = 0;
+        for (let i = 0; i < 14; i++) {
+          bokehOrbs.push({
+            u: Math.random(),
+            v: Math.random(),
+            r: 18 + Math.random() * 44,
+            vy: 0.008 + Math.random() * 0.015,
+            vx: (Math.random() - 0.5) * 0.008,
+            phase: Math.random() * Math.PI * 2,
+            colorSlot: i % 3,
+          });
+        }
+      }
+
+      // =====================================================================
+      // HEART-SHAPED & SPHERICAL 3D FIREWORKS WITH ROCKET + SPARK TRAILS
+      // =====================================================================
+      const FIREWORK_PALETTES = [
+        [95, 238, 255],  // cyan ice
+        [255, 112, 188], // rose neon
+        [255, 220, 102], // champagne gold
+        [124, 245, 175], // mint emerald
+        [196, 148, 255], // soft violet
+      ];
+
+      function spawnFirework(wx, wy, wz, playSound = true, forceHeart = false) {
+        if (fireworks.length >= 7) {
+          fireworks.shift();
+        }
+        const isHeart = forceHeart || Math.random() < 0.48;
+        const color = isHeart
+          ? [255, 102 + Math.floor(Math.random() * 45), 178]
+          : FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+        const label = CONFIG.fireworkLabels[Math.floor(Math.random() * CONFIG.fireworkLabels.length)];
+
+        const rays = [];
+        if (isHeart) {
+          // 3D parametric heart burst facing slightly angled in 3D space
+          const tilt = (Math.random() - 0.5) * 0.7;
+          const ct = Math.cos(tilt);
+          const st = Math.sin(tilt);
+          const nPts = 26;
+          for (let i = 0; i < nPts; i++) {
+            const t = (i / nPts) * Math.PI * 2;
+            const hx = 16 * Math.pow(Math.sin(t), 3) / 14.5;
+            const hy = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 14.5;
+            rays.push({
+              dx: hx * ct,
+              dy: hy,
+              dz: hx * st,
+              glyph: i % 3 === 0 ? '♥' : '*',
+            });
+          }
+        } else {
+          // Classic 3D spherical chrysanthemum burst
+          const nRays = 22;
+          for (let i = 0; i < nRays; i++) {
+            const theta = (i / nRays) * Math.PI * 2 + Math.random() * 0.2;
+            const phi = (Math.random() - 0.5) * Math.PI * 0.92;
+            const speed = 0.78 + Math.random() * 0.34;
+            rays.push({
+              dx: Math.cos(phi) * Math.cos(theta) * speed,
+              dy: Math.sin(phi) * speed,
+              dz: Math.cos(phi) * Math.sin(theta) * speed,
+              glyph: '*',
+            });
+          }
+        }
+
+        fireworks.push({
+          startX: wx * 0.65,
+          startY: -3.55,
+          startZ: wz,
+          cx: wx,
+          cy: wy,
+          cz: wz,
+          age: 0,
+          ascendDur: 0.48,
+          burstDur: 2.15,
+          burstPlayed: false,
+          playSound,
+          isHeart,
+          color,
+          label,
+          rays,
+        });
+      }
+
+      function spawnRandomSkyFirework(playSound = false, forceHeart = false) {
+        const side = Math.random() < 0.5 ? -1 : 1;
+        const wx = side * (1.3 + Math.random() * 1.2);
+        const wy = 0.55 + Math.random() * 2.1;
+        const wz = (Math.random() - 0.5) * 1.4;
+        spawnFirework(wx, wy, wz, playSound, forceHeart);
+      }
+
+      function spawnShootingStar() {
+        const fromLeft = Math.random() < 0.5;
+        shootingStars.push({
+          x: fromLeft ? viewW * (0.05 + Math.random() * 0.35) : viewW * (0.6 + Math.random() * 0.35),
+          y: viewH * (0.06 + Math.random() * 0.24),
+          vx: (fromLeft ? 1 : -1) * (360 + Math.random() * 260),
+          vy: 150 + Math.random() * 140,
+          age: 0,
+          life: 0.75 + Math.random() * 0.35,
+        });
+      }
+
+      // =====================================================================
+      // CAMERA, MORPHING, ASSEMBLY & TOUCH GESTURE STATE
+      // =====================================================================
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let camDist = 8.4;
+      let fov = 560;
+      let centerX = viewW * 0.5;
+      let centerY = viewH * 0.46;
+      let baseFontSize = 11;
+
+      const DEFAULT_PITCH = 0.21;
+      const AUTO_SPIN_SPEED = -0.34;
+
+      let yaw = 0;
+      let pitch = DEFAULT_PITCH;
+      let velYaw = 0;
+      let velPitch = 0;
+
+      // Opening particle assembly state (0 = scattered galaxy, 1 = fully formed tree)
+      let giftOpened = false;
+      let assemblyT = 0;
+
+      // Time-lock state (supports ?preview=1 URL bypass or 5 quick taps on "China ↔ Turkmenistan")
+      const UNLOCK_TIME_MS = Date.parse(CONFIG.unlockTimeISO);
+      const urlHasPreview = new URLSearchParams(window.location.search).get('preview') === '1';
+      let forceUnlocked = !CONFIG.enableTimeLock || urlHasPreview;
+      let isGiftLocked = false;
+      let peekHintTimeout = null;
+      let secretTapCount = 0;
+      let lastSecretTapMs = 0;
+
+      const HEART_EMBLEM_SVG =
+        '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>';
+      const LOCK_EMBLEM_SVG =
+        '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>';
+
+      function updateLockState(nowMs) {
+        const remaining = UNLOCK_TIME_MS - nowMs;
+        const lockedNow = !forceUnlocked && remaining > 0;
+
+        if (lockedNow) {
+          if (!isGiftLocked) {
+            isGiftLocked = true;
+            lockBoxEl.style.display = 'flex';
+            introEmblemSvg.innerHTML = LOCK_EMBLEM_SVG;
+            introSubEl.innerHTML = CONFIG.lockedSubtitle.replace(/\n/g, '<br />');
+            btnOpenGift.classList.add('locked');
+            btnOpenGift.textContent = 'Come back on December 31st ♥';
+          }
+          const totalSec = Math.ceil(remaining / 1000);
+          const d = Math.floor(totalSec / 86400);
+          const h = Math.floor((totalSec % 86400) / 3600);
+          const m = Math.floor((totalSec % 3600) / 60);
+          const s = totalSec % 60;
+          const p2 = (n) => String(n).padStart(2, '0');
+          lockTimerEl.textContent = `${p2(d)}d : ${p2(h)}h : ${p2(m)}m : ${p2(s)}s`;
+          if (!peekHintTimeout) {
+            introAudioHintEl.textContent = `TM Time now: ${formatOffsetTime(new Date(nowMs), 5)} • Patience ♥`;
+          }
+        } else {
+          if (isGiftLocked || lockBoxEl.style.display !== 'none') {
+            isGiftLocked = false;
+            lockBoxEl.style.display = 'none';
+            introEmblemSvg.innerHTML = HEART_EMBLEM_SVG;
+            introSubEl.innerHTML = CONFIG.introSubtitle.replace(/\n/g, '<br />');
+            btnOpenGift.classList.remove('locked');
+            btnOpenGift.textContent = 'Tap to open your gift ♥';
+            introAudioHintEl.textContent = 'Sound on recommended • Music box included';
+          }
+        }
+      }
+
+      // Secret 5-tap bypass on "China ↔ Turkmenistan" so you can preview it before Dec 30
+      introRouteEl.addEventListener('click', () => {
+        if (!isGiftLocked) return;
+        const now = performance.now();
+        secretTapCount = now - lastSecretTapMs < 1500 ? secretTapCount + 1 : 1;
+        lastSecretTapMs = now;
+        if (secretTapCount >= 5) {
+          forceUnlocked = true;
+          updateLockState(Date.now());
+        }
+      });
+
+      // Tree <-> Heart morph state (0 = Tree, 1 = Beating 3D Heart)
+      let shapeMode = 'tree';
+      let morphT = 0;
+
+      let isDragging = false;
+      let lastPtrX = 0;
+      let lastPtrY = 0;
+      let dragStartTime = 0;
+      let dragMoved = 0;
+      let lastTapTime = 0;
+      let hintHidden = false;
+
+      function hideHint() {
+        if (!hintHidden) {
+          hintHidden = true;
+          hintPill.classList.add('hidden');
+        }
+      }
+
+      function toggleShapeMorph() {
+        shapeMode = shapeMode === 'tree' ? 'heart' : 'tree';
+        if (shapeMode === 'heart') {
+          btnMorph.classList.add('heart-active');
+          // Show pine tree icon to switch back to Tree
+          morphSvg.innerHTML =
+            '<polygon points="12 2 5 11 9 11 4 18 20 18 15 11 19 11 12 2"/><line x1="12" y1="18" x2="12" y2="22"/>';
+          spawnRandomSkyFirework(true, true);
+        } else {
+          btnMorph.classList.remove('heart-active');
+          // Show heart icon to morph to Heart
+          morphSvg.innerHTML =
+            '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>';
+          playFireworkSparkle(false);
+        }
+        hideHint();
+      }
+
+      function resizeCanvas() {
+        const nextW = window.innerWidth || document.documentElement.clientWidth || 0;
+        const nextH = window.innerHeight || document.documentElement.clientHeight || 0;
+        if (nextW <= 0 || nextH <= 0) return;
+
+        viewW = nextW;
+        viewH = nextH;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.max(1, Math.floor(viewW * dpr));
+        canvas.height = Math.max(1, Math.floor(viewH * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        bloomCanvas.width = Math.max(64, Math.floor(viewW * 0.25));
+        bloomCanvas.height = Math.max(64, Math.floor(viewH * 0.25));
+
+        const usableH = Math.max(260, viewH - 224);
+        const usableW = Math.max(240, viewW - 24);
+        const fitScale = Math.min(usableH / 6.2, usableW / 4.8);
+
+        camDist = 8.4;
+        fov = fitScale * camDist;
+        centerX = viewW * 0.5;
+        centerY = viewH * 0.46;
+        baseFontSize = Math.max(9, Math.min(13, Math.round(fitScale * 0.148)));
+      }
+
+      // Open Gift button -> unlocks audio, dismisses intro, starts galaxy assembly
+      btnOpenGift.addEventListener('click', () => {
+        if (giftOpened) return;
+        if (isGiftLocked) {
+          introCard.classList.remove('shake');
+          void introCard.offsetWidth; // restart animation
+          introCard.classList.add('shake');
+          introAudioHintEl.textContent = 'No peeking yet ♥ Come back on December 31st!';
+          if (peekHintTimeout) clearTimeout(peekHintTimeout);
+          peekHintTimeout = setTimeout(() => {
+            peekHintTimeout = null;
+            if (isGiftLocked) {
+              introAudioHintEl.textContent = `TM Time now: ${formatOffsetTime(new Date(), 5)} • Patience ♥`;
+            }
+          }, 2400);
+          return;
+        }
+        giftOpened = true;
+        introOverlay.classList.add('opened');
+        document.body.classList.add('gift-opened');
+
+        // Smoothly unlock Web Audio and start winter music box
+        soundEnabled = true;
+        ensureAudio();
+        updateSoundButtonUI();
+        startMelodyLoop();
+        playFireworkSparkle(true);
+
+        // Launch celebratory welcoming fireworks as the tree finishes assembling
+        setTimeout(() => spawnRandomSkyFirework(false, true), 1500);
+        setTimeout(() => spawnRandomSkyFirework(false, false), 2200);
+        setTimeout(hideHint, 8000);
+      });
+
+      // Pointer drag (spin/tilt), single tap (launch firework), double-tap (morph)
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!giftOpened || noteModal.classList.contains('open')) return;
+        isDragging = true;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        dragStartTime = performance.now();
+        dragMoved = 0;
+        velYaw = 0;
+        velPitch = 0;
+        canvas.setPointerCapture(e.pointerId);
+        hideHint();
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastPtrX;
+        const dy = e.clientY - lastPtrY;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        dragMoved += Math.hypot(dx, dy);
+
+        yaw += dx * 0.0085;
+        pitch = Math.max(-0.55, Math.min(0.72, pitch + dy * 0.0065));
+        velYaw = dx * 0.0085;
+        velPitch = dy * 0.0065;
+      });
+
+      function endPointerDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        const now = performance.now();
+        const elapsed = now - dragStartTime;
+
+        if (dragMoved < 12 && elapsed < 320) {
+          if (now - lastTapTime < 310) {
+            // Double-tap morphs between 3D Tree and 3D Heart!
+            lastTapTime = 0;
+            toggleShapeMorph();
+          } else {
+            lastTapTime = now;
+            const tapX = ((e.clientX - centerX) / fov) * camDist;
+            const tapY = (-(e.clientY - centerY) / fov) * camDist;
+            const clampedX = Math.max(-3.0, Math.min(3.0, tapX));
+            const clampedY = Math.max(-1.4, Math.min(3.1, tapY));
+            spawnFirework(clampedX, clampedY, (Math.random() - 0.5) * 1.1, true);
+          }
+        }
+      }
+
+      canvas.addEventListener('pointerup', endPointerDrag);
+      canvas.addEventListener('pointercancel', endPointerDrag);
+
+      // Top bar button handlers
+      btnMorph.addEventListener('click', toggleShapeMorph);
+
+      btnTheme.addEventListener('click', () => {
+        themeIdx = (themeIdx + 1) % THEMES.length;
+        applyThemeCSS();
+        playFireworkSparkle(false);
+      });
+
+      btnSound.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) {
+          ensureAudio();
+          startMelodyLoop();
+          playMusicBoxNote(783.99, 0.06, 0.9);
+        } else {
+          stopMelodyLoop();
+        }
+        updateSoundButtonUI();
+      });
+
+      btnReset.addEventListener('click', () => {
+        yaw = 0;
+        pitch = DEFAULT_PITCH;
+        velYaw = 0;
+        velPitch = 0;
+        spawnRandomSkyFirework(true);
+      });
+
+      // Modal controls
+      btnNote.addEventListener('click', () => noteModal.classList.add('open'));
+      btnCloseModal.addEventListener('click', () => noteModal.classList.remove('open'));
+      noteModal.addEventListener('click', (e) => {
+        if (e.target === noteModal) noteModal.classList.remove('open');
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && noteModal.classList.contains('open')) {
+          noteModal.classList.remove('open');
+        }
+      });
+
+      // =====================================================================
+      // LIVE DUAL CLOCKS (CHINA UTC+8 & TURKMENISTAN UTC+5) + COUNTDOWN
+      // =====================================================================
+      const TARGET_MIDNIGHT_TMT_MS = Date.parse('2027-01-01T00:00:00+05:00');
+      let midnightCelebrated = false;
+
+      function formatOffsetTime(date, utcOffsetHours) {
+        const shifted = new Date(date.getTime() + utcOffsetHours * 3600 * 1000);
+        const h = String(shifted.getUTCHours()).padStart(2, '0');
+        const m = String(shifted.getUTCMinutes()).padStart(2, '0');
+        return `${h}:${m}`;
+      }
+
+      function updateClocksAndCountdown() {
+        const now = new Date();
+        // China Standard Time = UTC+8, Turkmenistan Time = UTC+5
+        clockCnEl.textContent = formatOffsetTime(now, 8);
+        clockTmEl.textContent = formatOffsetTime(now, 5);
+        updateLockState(now.getTime());
+
+        const diff = TARGET_MIDNIGHT_TMT_MS - now.getTime();
+        if (diff <= 0) {
+          countdownEl.textContent = '★ HAPPY NEW YEAR 2027! ★';
+          if (!midnightCelebrated && giftOpened) {
+            midnightCelebrated = true;
+            for (let i = 0; i < 5; i++) {
+              setTimeout(() => spawnRandomSkyFirework(true, i % 2 === 0), i * 280);
+            }
+          }
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hrs = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        const pad2 = (n) => String(n).padStart(2, '0');
+        countdownEl.textContent =
+          days > 0
+            ? `2027 in ${days}d ${pad2(hrs)}h ${pad2(mins)}m ${pad2(secs)}s`
+            : `2027 in ${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`;
+      }
+
+      // =====================================================================
+      // COLOR HELPERS & EASING
+      // =====================================================================
+      function easeOutCubic(x) {
+        const c = Math.max(0, Math.min(1, x));
+        return 1 - Math.pow(1 - c, 3);
+      }
+
+      function easeInOutCubic(x) {
+        const c = Math.max(0, Math.min(1, x));
+        return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+      }
+
+      function getNodeColor(node, theme, heartMix) {
+        let tr, tg, tb;
+        if (node.role === 'star') {
+          [tr, tg, tb] = theme.star;
+        } else if (node.role === 'trunk') {
+          [tr, tg, tb] = theme.trunk;
+        } else if (node.role === 'heartGlyph') {
+          tr = 255; tg = 94; tb = 166;
+        } else if (node.role === 'ornament') {
+          [tr, tg, tb] = theme.ribbonA;
+        } else if (node.role === 'ribbon') {
+          [tr, tg, tb] = node.variant === 0 ? theme.ribbonA : theme.ribbonB;
+        } else {
+          if (node.variant === 2) [tr, tg, tb] = theme.foliageAlt;
+          else if (node.variant === 1) [tr, tg, tb] = theme.foliageB;
+          else [tr, tg, tb] = theme.foliageA;
+        }
+
+        if (heartMix <= 0.001) return [tr, tg, tb];
+        const [hr, hg, hb] = node.isHeartRim ? theme.heartRim : theme.heartCore;
+        return [
+          tr + (hr - tr) * heartMix,
+          tg + (hg - tg) * heartMix,
+          tb + (hb - tb) * heartMix,
+        ];
+      }
+
+      // =====================================================================
+      // BACKGROUND RENDERING: AURORA BOREALIS, STARS, BOKEH & SHOOTING STARS
+      // =====================================================================
+      function drawAuroraAndSky(timeSec, dt, theme) {
+        // Deep obsidian night sky base
+        ctx.fillStyle = '#06080d';
+        ctx.fillRect(0, 0, viewW, viewH);
+
+        // Soft drifting northern lights curtains
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        for (let band = 0; band < 3; band++) {
+          const [ar, ag, ab] = theme.aurora[band];
+          const cx = viewW * (0.28 + band * 0.24 + 0.14 * Math.sin(timeSec * (0.22 + band * 0.06) + band * 2.1));
+          const cy = viewH * (0.24 + band * 0.12 + 0.06 * Math.cos(timeSec * 0.19 + band));
+          const rad = Math.max(viewW, viewH) * (0.42 + band * 0.08);
+
+          const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, rad);
+          grad.addColorStop(0, `rgba(${ar},${ag},${ab},0.17)`);
+          grad.addColorStop(0.5, `rgba(${ar},${ag},${ab},0.06)`);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, viewW, viewH);
+        }
+
+        // Lazy floating bokeh orbs
+        for (let i = 0; i < bokehOrbs.length; i++) {
+          const b = bokehOrbs[i];
+          b.v -= b.vy * dt;
+          b.u += b.vx * dt;
+          if (b.v < -0.1) {
+            b.v = 1.1;
+            b.u = Math.random();
+          }
+          const [br, bg, bb] = theme.aurora[b.colorSlot];
+          const pulse = 0.045 + 0.03 * Math.sin(timeSec * 1.1 + b.phase);
+          const bx = b.u * viewW;
+          const by = b.v * viewH;
+          const bGrad = ctx.createRadialGradient(bx, by, 1, bx, by, b.r);
+          bGrad.addColorStop(0, `rgba(${br},${bg},${bb},${pulse.toFixed(3)})`);
+          bGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bGrad;
+          ctx.beginPath();
+          ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Twinkling distant background stars
+        for (let i = 0; i < bgStars.length; i++) {
+          const st = bgStars[i];
+          const a = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(timeSec * st.speed + st.phase));
+          ctx.fillStyle = `rgba(225,238,255,${a.toFixed(2)})`;
+          ctx.fillRect(st.u * viewW, st.v * viewH, st.r, st.r);
+        }
+
+        // Occasional shooting stars across the upper night sky
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const ss = shootingStars[i];
+          ss.age += dt;
+          if (ss.age >= ss.life) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          ss.x += ss.vx * dt;
+          ss.y += ss.vy * dt;
+          const fade = Math.sin((ss.age / ss.life) * Math.PI);
+          const tailX = ss.x - ss.vx * 0.14;
+          const tailY = ss.y - ss.vy * 0.14;
+
+          const sGrad = ctx.createLinearGradient(ss.x, ss.y, tailX, tailY);
+          sGrad.addColorStop(0, `rgba(255,250,230,${(fade * 0.95).toFixed(2)})`);
+          sGrad.addColorStop(1, 'rgba(255,250,230,0)');
+          ctx.strokeStyle = sGrad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(ss.x, ss.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+        }
+      }
+
+      // =====================================================================
+      // MAIN 3D PERSPECTIVE RENDER LOOP (60FPS MOBILE OPTIMIZED)
+      // =====================================================================
+      const drawList = [];
+      let lastTime = 0;
+      let autoFwTimer = 1.2;
+      let shootingStarTimer = 3.2;
+      let statusTick = 0;
+
+      function renderFrame(now) {
+        requestAnimationFrame(renderFrame);
+
+        const curW = window.innerWidth || document.documentElement.clientWidth || 0;
+        const curH = window.innerHeight || document.documentElement.clientHeight || 0;
+        if (curW <= 0 || curH <= 0) return;
+        if (curW !== viewW || curH !== viewH || canvas.width <= 0 || canvas.height <= 0) {
+          resizeCanvas();
+        }
+        if (canvas.width <= 0 || canvas.height <= 0) return;
+
+        if (!lastTime) lastTime = now;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        const timeSec = now * 0.001;
+        const theme = THEMES[themeIdx];
+
+        // 1. Advance galaxy assembly & Tree<->Heart morph smoothly
+        if (giftOpened && assemblyT < 1) {
+          assemblyT = Math.min(1, assemblyT + dt / 2.55);
+        }
+        const targetMorph = shapeMode === 'heart' ? 1 : 0;
+        if (morphT !== targetMorph) {
+          const step = dt / 1.65;
+          morphT = morphT < targetMorph ? Math.min(1, morphT + step) : Math.max(0, morphT - step);
+        }
+
+        const easeAssemble = easeOutCubic(assemblyT);
+        const easeMorph = easeInOutCubic(morphT);
+
+        // Rhythmic lub-dub heartbeat scale while in 3D Heart mode
+        const beatPhase = (timeSec * 1.15) % 1;
+        const lub = Math.exp(-Math.pow((beatPhase - 0.14) / 0.06, 2));
+        const dub = 0.65 * Math.exp(-Math.pow((beatPhase - 0.30) / 0.06, 2));
+        const heartBeatScale = 1 + easeMorph * 0.075 * (lub + dub);
+
+        // 2. Smooth momentum + gentle auto-spin
+        if (!isDragging) {
+          yaw += velYaw + AUTO_SPIN_SPEED * dt;
+          pitch += velPitch;
+          velYaw *= Math.pow(0.92, dt * 60);
+          velPitch *= Math.pow(0.90, dt * 60);
+          pitch += (DEFAULT_PITCH - pitch) * (0.45 * dt);
+          pitch = Math.max(-0.55, Math.min(0.72, pitch));
+        }
+
+        // 3. Ambient timers (shooting stars + scenic fireworks once opened)
+        shootingStarTimer -= dt;
+        if (shootingStarTimer <= 0) {
+          spawnShootingStar();
+          shootingStarTimer = 4.2 + Math.random() * 4.5;
+        }
+
+        if (giftOpened && assemblyT > 0.85) {
+          autoFwTimer -= dt;
+          if (autoFwTimer <= 0) {
+            spawnRandomSkyFirework(false);
+            autoFwTimer = 2.1 + Math.random() * 1.6;
+          }
+        }
+
+        // 4. Draw atmospheric aurora, bokeh, stars & shooting stars
+        drawAuroraAndSky(timeSec, dt, theme);
+
+        // 5. Project 3D geometry
+        const cy = Math.cos(yaw);
+        const sy = Math.sin(yaw);
+        const cp = Math.cos(pitch);
+        const sp = Math.sin(pitch);
+
+        drawList.length = 0;
+
+        const projectPoint = (wx, wy, wz, ch, r, g, b, alphaScale, sizeMult = 1.0) => {
+          const yCam = wy * cp + wz * sp;
+          const zCam = -wy * sp + wz * cp + camDist;
+          if (zCam <= 0.8) return;
+
+          const invZ = fov / zCam;
+          const sx = centerX + wx * invZ;
+          const sy2 = centerY - yCam * invZ;
+          if (sx < -28 || sx > viewW + 28 || sy2 < -28 || sy2 > viewH + 28) return;
+
+          const depthShade = Math.max(0.24, Math.min(1.12, (camDist + 2.3 - zCam) / 4.2));
+          // True 3D depth-scaled discrete font size (quantized for fast mobile rendering)
+          const rawPx = baseFontSize * sizeMult * Math.max(0.68, Math.min(1.38, camDist / zCam));
+          const qSize = Math.max(7, Math.min(20, Math.round(rawPx)));
+
+          drawList.push({
+            sx,
+            sy: sy2,
+            zCam,
+            ch,
+            r: Math.min(255, (r * depthShade) | 0),
+            g: Math.min(255, (g * depthShade) | 0),
+            b: Math.min(255, (b * depthShade) | 0),
+            a: Math.max(0.08, Math.min(1, alphaScale * depthShade)),
+            qSize,
+          });
+        };
+
+        // Ambient 3D falling ASCII snow
+        for (let i = 0; i < snowNodes.length; i++) {
+          const s = snowNodes[i];
+          s.y -= s.speed * dt;
+          if (s.y < -3.8) s.y = 3.9;
+          const sxw = s.x + Math.sin(timeSec * 0.9 + s.sway) * 0.14;
+          projectPoint(sxw, s.y, s.z, s.ch, 175, 212, 240, 0.44, 0.86);
+        }
+
+        // Holographic base floor ring (fades gracefully when in 3D Heart mode or before opening)
+        const floorAlpha = easeAssemble * (1 - easeMorph * 0.72) * 0.56;
+        if (floorAlpha > 0.04) {
+          const [fr, fg, fb] = theme.floor;
+          for (let i = 0; i < floorNodes.length; i++) {
+            const fn = floorNodes[i];
+            const rx = fn.x * cy - fn.z * sy;
+            const rz = fn.x * sy + fn.z * cy;
+            projectPoint(rx, fn.y, rz, fn.ch, fr, fg, fb, floorAlpha, 0.9);
+          }
+        }
+
+        // Main 3D Typography Nodes (Galaxy -> Tree <-> Beating 3D Heart)
+        const assembleSwirl = Math.sin(easeAssemble * Math.PI) * 1.15;
+        const morphSwirl = Math.sin(easeMorph * Math.PI) * 1.1;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const nd = nodes[i];
+
+          // Interpolate between Tree and Heart coordinates
+          let lx = nd.tx + (nd.hx - nd.tx) * easeMorph + nd.swirlX * morphSwirl;
+          let ly = nd.ty + (nd.hy - nd.ty) * easeMorph + nd.swirlY * morphSwirl;
+          let lz = nd.tz + (nd.hz - nd.tz) * easeMorph + nd.swirlZ * morphSwirl;
+
+          // Apply heartbeat scale in Heart mode
+          lx *= heartBeatScale;
+          ly *= heartBeatScale;
+          lz *= heartBeatScale;
+
+          // Blend from scattered galaxy start into target shape upon opening
+          if (easeAssemble < 0.999) {
+            lx = nd.sx + (lx - nd.sx) * easeAssemble + nd.swirlX * assembleSwirl;
+            ly = nd.sy + (ly - nd.sy) * easeAssemble + nd.swirlY * assembleSwirl;
+            lz = nd.sz + (lz - nd.sz) * easeAssemble + nd.swirlZ * assembleSwirl;
+          }
+
+          const rx = lx * cy - lz * sy;
+          const rz = lx * sy + lz * cy;
+          const [nr, ng, nb] = getNodeColor(nd, theme, easeMorph);
+          const twinkle = 0.87 + 0.13 * Math.sin(timeSec * 4.4 + nd.phase);
+          const alphaBoost = nd.role === 'star' || nd.role === 'ribbon' ? 1.12 : 1.0;
+
+          projectPoint(rx, ly, rz, nd.ch, nr * twinkle, ng * twinkle, nb * twinkle, alphaBoost, 1.0);
+        }
+
+        // Interactive 3D Fireworks (Rocket Ascent + Heart/Spherical Burst with Silky Trails)
+        for (let f = fireworks.length - 1; f >= 0; f--) {
+          const fw = fireworks[f];
+          fw.age += dt;
+          const totalDur = fw.ascendDur + fw.burstDur;
+          if (fw.age >= totalDur) {
+            fireworks.splice(f, 1);
+            continue;
+          }
+
+          if (fw.age < fw.ascendDur) {
+            // Rocket climbing with glowing tail
+            const ap = easeOutCubic(fw.age / fw.ascendDur);
+            const curX = fw.startX + (fw.cx - fw.startX) * ap;
+            const curY = fw.startY + (fw.cy - fw.startY) * ap;
+            const curZ = fw.startZ + (fw.cz - fw.startZ) * ap;
+            projectPoint(curX, curY, curZ, '▲', 255, 240, 175, 1.0, 1.05);
+            for (let tStep = 1; tStep <= 4; tStep++) {
+              const tp = easeOutCubic(Math.max(0, fw.age - tStep * 0.045) / fw.ascendDur);
+              const tx = fw.startX + (fw.cx - fw.startX) * tp;
+              const ty = fw.startY + (fw.cy - fw.startY) * tp;
+              const tz = fw.startZ + (fw.cz - fw.startZ) * tp;
+              projectPoint(tx, ty, tz, tStep < 3 ? '•' : '.', 255, 185, 95, 0.8 - tStep * 0.16, 0.9);
+            }
+          } else {
+            if (!fw.burstPlayed) {
+              fw.burstPlayed = true;
+              if (fw.playSound) playFireworkSparkle(fw.isHeart);
+            }
+
+            const bAge = fw.age - fw.ascendDur;
+            const p = bAge / fw.burstDur;
+            const fade = Math.max(0, 1 - Math.pow(p, 1.65));
+
+            // Render each spark + 3 trailing afterimages for silky motion trails
+            const trailOffsets = [0, 0.045, 0.095, 0.15];
+            const trailAlphas = [1.0, 0.62, 0.34, 0.16];
+            for (let rIdx = 0; rIdx < fw.rays.length; rIdx++) {
+              const ray = fw.rays[rIdx];
+              for (let k = 0; k < trailOffsets.length; k++) {
+                const pt = Math.max(0, p - trailOffsets[k]);
+                const ease = 1 - Math.pow(1 - pt, 2.6);
+                const grav = -0.42 * pt * pt;
+                const dist = ease * (fw.isHeart ? 1.05 : 1.12);
+                const ch = k === 0 ? ray.glyph : k === 1 ? '•' : k === 2 ? '·' : '.';
+                projectPoint(
+                  fw.cx + ray.dx * dist,
+                  fw.cy + ray.dy * dist + grav,
+                  fw.cz + ray.dz * dist,
+                  ch,
+                  fw.color[0],
+                  fw.color[1],
+                  fw.color[2],
+                  fade * trailAlphas[k],
+                  k === 0 ? 1.08 : 0.88
+                );
+              }
+            }
+
+            // Center glowing ASCII message during burst peak
+            if (p > 0.1 && p < 0.82) {
+              const lblAlpha = Math.sin(((p - 0.1) / 0.72) * Math.PI);
+              const lbl = fw.label;
+              const grav = -0.2 * p * p;
+              for (let c = 0; c < lbl.length; c++) {
+                if (lbl[c] === ' ') continue;
+                const lx = fw.cx + (c - (lbl.length - 1) * 0.5) * 0.115;
+                projectPoint(lx, fw.cy + grav, fw.cz, lbl[c], 255, 245, 205, lblAlpha, 1.06);
+              }
+            }
+          }
+        }
+
+        // Painter's algorithm: farthest first, closest on top
+        drawList.sort((a, b) => b.zCam - a.zCam);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        let lastFontPx = -1;
+
+        for (let i = 0; i < drawList.length; i++) {
+          const item = drawList[i];
+          if (item.qSize !== lastFontPx) {
+            lastFontPx = item.qSize;
+            ctx.font = `700 ${lastFontPx}px 'SF Mono', 'JetBrains Mono', Consolas, Menlo, monospace`;
+          }
+          ctx.fillStyle = `rgba(${item.r},${item.g},${item.b},${item.a.toFixed(2)})`;
+          ctx.fillText(item.ch, item.sx, item.sy);
+        }
+
+        // Fast quarter-res additive neon bloom pass
+        if (
+          bloomCtx &&
+          canvas.width > 0 &&
+          canvas.height > 0 &&
+          bloomCanvas.width > 0 &&
+          bloomCanvas.height > 0
+        ) {
+          bloomCtx.clearRect(0, 0, bloomCanvas.width, bloomCanvas.height);
+          bloomCtx.drawImage(canvas, 0, 0, bloomCanvas.width, bloomCanvas.height);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = 0.34;
+          ctx.drawImage(bloomCanvas, 0, 0, viewW, viewH);
+          ctx.restore();
+        }
+      }
+
+      // =====================================================================
+      // INITIALIZATION
+      // =====================================================================
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+
+      window.onload = function () {
+        try {
+          applyThemeCSS();
+          updateSoundButtonUI();
+          buildAllGeometry();
+          buildEnvironment();
+          resizeCanvas();
+          updateClocksAndCountdown();
+          setInterval(updateClocksAndCountdown, 1000);
+          requestAnimationFrame(renderFrame);
+        } catch (err) {
+          console.error('3D scene initialization failed:', err);
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
